@@ -49,7 +49,7 @@ createServer(async (req, res) => {
     const { text } = JSON.parse(await body(req) || "{}");
     if (typeof text !== "string" || !text.trim()) return send(422, "application/json", '{"error":"text required"}');
     await jitter();
-    if (BREAK !== "add-note") notes.push({ id: randomUUID(), text: text.trim() }); // deliberate-break hook
+    if (BREAK !== "add-note") notes.push({ id: randomUUID(), text: text.trim().slice(0, 500) }); // deliberate-break hook
     return send(201, "application/json", "{}");
   }
   send(404, "text/plain", "not found");
