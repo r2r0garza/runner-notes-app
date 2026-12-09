@@ -15,7 +15,7 @@ const loginPage = (err = "") => page(`<h1>Sign in</h1>${err && `<p role="alert">
 <form method="post" action="/login"><label>${RENAMED ? "User name" : "Username"} <input name="username"></label>
 <label>Password <input name="password" type="password"></label><button>${RENAMED ? "Log in" : "Sign in"}</button></form>`);
 const notesPage = () => page(`<h1>My notes</h1>
-<form id="add"><label>New note <input name="text" required></label><button>Add note</button></form>
+<form id="add"><label>New note <input name="text" required autocomplete="off"></label><button>Add note</button></form>
 <ul aria-label="Notes">${notes.map((n) => `<li>${esc(n.text)}</li>`).join("")}</ul>
 <script>
 document.getElementById("add").addEventListener("submit", async (e) => {
