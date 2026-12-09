@@ -55,7 +55,7 @@ createServer(async (req, res) => {
     if (typeof text !== "string" || !text.trim()) return send(422, "application/json", '{"error":"text required"}');
     if (text.trim().length > MAX_NOTE) return send(422, "application/json", JSON.stringify({ error: `Notes can be at most ${MAX_NOTE} characters` }));
     await jitter();
-    if (BREAK !== "add-note") notes.push({ id: randomUUID(), text: text.trim() }); // deliberate-break hook
+    if (BREAK !== "add-note") notes.unshift({ id: randomUUID(), text: text.trim() }); // newest first (AB#16); deliberate-break hook
     return send(201, "application/json", "{}");
   }
   send(404, "text/plain", "not found");
